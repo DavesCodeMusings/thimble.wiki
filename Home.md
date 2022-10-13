@@ -14,7 +14,7 @@ Hello World! It's everybody's favorite. Here's how you do it with Thimble:
 ```
 from thimble import Thimble
 
-app = Thimble(default_content_type='application/json')
+app = Thimble()
 
 @app.route('/')
 def say_hello(req):
