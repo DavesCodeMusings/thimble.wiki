@@ -118,3 +118,27 @@ Also notice how the function for the /gpio/2 PUT route also returns that current
 
 Finally, take another look at the `app.run(debug=True)` line and notice how the console output from your device is suddenly more verbose. You'll see the IP address of the client machine, the HTTP request, and all the HTTP headers sent along. These are all values you can use in your function if you want.
 
+# Returning Multiple Values with JSON
+Take a look at the route definition below.
+
+```
+@app.route('/adc/0')
+def get_adc_0(req):
+    return json.dumps({ "value": int(adc_0.read_uv() / 1000), "units": "millivolts" })
+```
+
+The function here returns two things: a voltage reading as "value", and the units of measure as "units".
+
+>Units are extremely important when reporting measurements. Think of a barometric pressure sensor. Depending on where you are in the world, you might expect Pascals, millibars, PSI, or millimeters of mercury.
+
+It's easy to reply with a value and units, or even multiple values when you use [JSON](https://en.wikipedia.org/wiki/JSON). It's also widely used in APIs.
+
+Thimble does not handle the JSON output, but you can see from the example above that it's easily added to your route functions. Just remember to include the import line, like this:
+
+```
+import json
+```
+
+Outputting JSON is easy and so is decoding JSON from input. The trouble is validating that input to avoid crashing your program.
+
+# Dealing With Bad User Input
