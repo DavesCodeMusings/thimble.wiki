@@ -108,3 +108,9 @@ Notice how the the routes now have a `methods` parameter and last line changes f
 
 The methods parameter tells Thimble what HTTP verbs to consider for when looking for routes. The default for routes is to use `methods=['GET']`, which is how the Hello World example worked without explicitly specifying it. But, you can also use POST, PUT, DELETE, or [any other HTTP request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods). However, in REST APIs, GET is generally used for reading values while PUT is for changing, so that's what is used here.
 
+Notice how the route for /gpio/2 GET isn't much different than the Hello World example. The only major change is `return gpio_2.value()` to use the current value of GPIO 2 as the body of the response.
+
+Things get a little more complex with the /gpio/2 PUT route. Here we need to examine the `req` parameter to see what was passed in the body of the request. If it was a `1` or the word `on`, the GPIO value is set to on (logic high). A `0` or `off` will set the value to off (logic low.)
+
+>Because the LED is an active low device, the visual representation of on and off is actually reversed.
+
