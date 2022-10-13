@@ -114,3 +114,7 @@ Things get a little more complex with the /gpio/2 PUT route. Here we need to exa
 
 >Because the LED is an active low device, the visual representation of on and off is actually reversed.
 
+Also notice how the function for the /gpio/2 PUT route also returns that current state of the GPIO using `gpio_2.value()`. You don't have to do this, but it's good confirmation that the operation was successful.
+
+Finally, take another look at the `app.run(debug=True)` line and notice how the console output from your device is suddenly more verbose. You'll see the IP address of the client machine, the HTTP request, and all the HTTP headers sent along. These are all values you can use in your function if you want.
+
