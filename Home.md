@@ -142,3 +142,35 @@ import json
 Outputting JSON is easy and so is decoding JSON from input. The trouble is validating that input to avoid crashing your program.
 
 # Dealing With Bad User Input
+Here's the code that controls GPIO 2 rewritten to accept JSON-formatted requests and return JSON in the reply:
+
+```
+@app.route('/gpio/2', methods=['PUT'])
+def set_gpio_2(req):
+    body = None
+    try:
+        body = json.loads(req['body'])
+    except:
+        return json.dumps({"Error": "Invalid JSON"}), 400
+    else:
+        if (body == 1 or body == 'on'):
+            gpio_2.on()
+        elif (body == 0 or body == 'off'):
+            gpio_2.off()
+
+    return json.dumps({ "value": gpio_2.value()})
+```
+
+>You'll also need to change the default content type during instantiation, like this: `app = Thimble(default_content_type='application/json')`
+
+Notice the try / except / else code that was added to the function. This is needed because `json.loads` will throw an exception if the input is not formatted properly.
+
+Also notice how encountering an exception will return two values.
+
+```
+return json.dumps({"Error": "Invalid JSON"}), 400
+```
+
+What all this does is to return an HTTP "400 Bad Request" error whenever json.loads throws an exception. This informs the client that there was a problem and it was probably due to the input they provided.
+
+There are other ways clients can send invalid requests, and some of these are handled by Thimble internally. For example, asking for a route that does not exist results in a "404 Not Found", while an unhandled exception in a route function will result in a "500 Internal Server Error" being sent.
