@@ -66,7 +66,7 @@ def say_hello_cleveland(req):
 
 Let's take a closer look, line by line, to understand what's going on.
 
-At the top, we have `@app.route('/cleveland')`. The technical term for this is "function decorator". Just think of it as the way to tell Thimble the URL path that will trigger your function. There's a little more to it, but we'll get to that in the next section.
+At the top, we have `@app.route('/cleveland')`. The technical term for this is "function decorator". Just think of it as the way to tell Thimble the URL path that will trigger your function. There's a little more to it, but we'll get to that a little later on.
 
 The next line, `def say_hello_cleveland(req):` , defines the function. You're probably already familiar with this if you've been using Python for more than five minutes.
 
@@ -75,4 +75,36 @@ What's important to note here is the parameter `req` that gets passed to the fun
 The last line, `return 'Hello Cleveland!'` is the body of the response to the HTTP request. Thimble takes care of the HTTP status code and headers, but it's up to your function to supply the body of the reply. In this case, it's just a simple "Hello Cleveland!"
 
 Try it out with a browser or REST API client.
+
+# Controlling GPIO
+I'm going to guess you didn't by a microcontroller to send "Hello World" to a web browser. You bought it to read sensors and control LEDs and myriad other use cases. Thimble can be used to add a REST API to that project.
+
+```
+from machine import Pin
+from thimble import Thimble
+
+gpio_2 = Pin(2, Pin.OUT)
+
+app = Thimble()
+
+@app.route('/gpio/2', methods=['GET'])
+def get_gpio_2(req):
+    return gpio_2.value()
+
+@app.route('/gpio/2', methods=['PUT'])
+def set_gpio_2(req):
+    if (body == 1 or body == 'on'):
+        gpio_2.on()
+    elif (body == 0 or body == 'off'):
+        gpio_2.off()
+    return gpio_2.value()
+
+app.run(debug=True)
+```
+
+The code above lets you control one of the digital GPIO pins. Several microcontrollers have a built-in LED attached to GPIO2, so  you should be able to get visual confirmation that things are working. If you don't have a built-in LED, you can still see the results in the REST API client.
+
+Notice how the the routes now have a `methods` parameter and last line changes from `app.run()` to `app.run(debug=True)`
+
+The methods parameter tells Thimble what HTTP verbs to consider for when looking for routes. The default for routes is to use `methods=['GET']`, which is how the Hello World example worked without explicitly specifying it. But, you can also use POST, PUT, DELETE, or [any other HTTP request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods). However, in REST APIs, GET is generally used for reading values while PUT is for changing, so that's what is used here.
 
