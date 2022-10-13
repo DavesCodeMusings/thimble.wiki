@@ -174,3 +174,42 @@ return json.dumps({"Error": "Invalid JSON"}), 400
 What all this does is to return an HTTP "400 Bad Request" error whenever json.loads throws an exception. This informs the client that there was a problem and it was probably due to the input they provided.
 
 There are other ways clients can send invalid requests, and some of these are handled by Thimble internally. For example, asking for a route that does not exist results in a "404 Not Found", while an unhandled exception in a route function will result in a "500 Internal Server Error" being sent.
+
+# Other Types of Errors
+Add the following routes to one of the examples above.
+
+```
+@app.route('/error/1')
+def simulate_error1(req):
+    raise Exception('Oops!')
+
+@app.route('/error/2')
+def simulate_error2():  # Missing req argument
+    return 'Say something.'
+
+@app.route('/error/3')
+def simulate_error_3():  # Explicitly returning an error
+    return 'Error', 500
+```
+
+>Make sure to use `app.run(debug=True)` to get the error messages on the serial console as well.
+
+Point your web browser (or even better, a REST API client) to any of the URLs defined in these new routes and see what happens. You should see a "500 Internal Server Error" in each case. You'll also see debug information on the console output that will help you track down the source.
+
+```
+Looking up route by key: GET/error/3
+Executing: <function simulate_error_3 at 0x3ffe82b0>
+Function call failed.
+```
+
+Notice how the route and the function name are shown.
+
+# Next Steps
+If you made it this far, you should have enough familiarity with the Thimble web framework to add a REST API to just about any project you can dream up. Grab a microcontroller and a few sensors and see what you can make.
+
+Here's a few ideas:
+* A BME280 or DHT22 sensor for an API enabled weather station.
+* A strip of NeoPixel LEDs for an API controlled color changing light.
+* A light dependent resistor as part of a voltage divider attached to an ADC input for light readings via web browser.
+
+Have fun with it!
