@@ -26,7 +26,7 @@ my_future_gpio_state = req['query']['state']
 my_wait_time = req['query']['time']
 ```
 
-# Using the POST Method
+# Query Parameters Sent with the POST Method
 If you're familiar with html forms, you probably know about GET vs. POST in terms of how the data is sent from the web page to the server. You can configure your function to handle a POST request with just a few changes.
 
 With a POST, the query parameters will arrive in the body of the request. This is easily accessed using req['body'], but the parameters will come as one long string. You'll need to use the function `Thimble.parse_query_string()` to split them up into individual parameters.
