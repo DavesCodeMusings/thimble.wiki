@@ -234,6 +234,8 @@ The only changes are the uasyncio import statement at the top and three lines of
 
 The nice thing about the asynchronous way of running with `loop.run_forever()` is that you can add your own functions to the loop as well. Just use `loop.create_task(func_name)`. This lets your program do other things besides just waiting for network connections. For example, you could add a function to read a temperature sensor and updating a display. The loop will execute your function and also check for incoming network connections, so you can provide a temperature reading on the display and by way of an API call.
 
+>It's important to note the functions in routes are still called synchronously. No new connections can be serviced while they're being run. So if you have a sensor that's slow in returning data, be aware that network connections to the server will appear to hang during that time.
+
 # Next Steps
 If you made it this far, you should have enough familiarity with the Thimble web framework to add a REST API to just about any project you can dream up. Grab a microcontroller and a few sensors and see what you can make.
 
