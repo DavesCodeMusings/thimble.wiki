@@ -204,6 +204,36 @@ Function call failed.
 
 Notice how the route and the function name are shown.
 
+# Using `run_async()`
+Thimble can also run using a uasyncio server. Here's the Hello World example configured that way:
+
+```
+from thimble import Thimble
+from uasyncio import get_event_loop
+
+app = Thimble(default_content_type='application/json')
+
+@app.route('/')
+def say_hello(req):
+    return 'Hello World!'
+
+@app.route('/cleveland')
+def say_hello_cleveland(req):
+    return 'Hello Cleveland!'
+
+loop = get_event_loop()
+app.run_async(loop=loop)
+loop.run_forever()
+```
+
+The only changes are the uasyncio import statement at the top and three lines of code at the bottom that change the way the app is run. Let's look at those three lines in detail.
+
+* First, is the `loop = get_event_loop()`. This creates a variable that lets you access the event loop object.
+* Next is the call to Thimble's `app.run_async(loop=loop)` instead of `app.run()`. It takes the same parameters as `app.run`, but you need to pass it the loop variable as well.
+* Finally, there's `loop.run_forever()`. This takes the place of the `while (True)` loop inside the non-async `app.run()` that keeps the program from exiting.
+
+The nice thing about the asynchronous way of running with `loop.run_forever()` is that you can add your own functions to the loop as well. Just use `loop.create_task(func_name)`. This lets your program do other things besides just waiting for network connections. For example, you could add a function to read a temperature sensor and updating a display. The loop will execute your function and also check for incoming network connections, so you can provide a temperature reading on the display and by way of an API call.
+
 # Next Steps
 If you made it this far, you should have enough familiarity with the Thimble web framework to add a REST API to just about any project you can dream up. Grab a microcontroller and a few sensors and see what you can make.
 
