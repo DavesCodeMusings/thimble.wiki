@@ -244,4 +244,6 @@ Here's a few ideas:
 * A strip of NeoPixel LEDs for an API controlled color changing light.
 * A light dependent resistor as part of a voltage divider attached to an ADC input for light readings via web browser.
 
-Have fun with it!
+Once you've added a REST API to your project, you can integrate it with a home automation system like [Home Assistant](https://www.home-assistant.io/integrations/rest/). Or if you're good with HTML and JavaScript, you can create a custom web interface.
+
+It's up to you. Have fun with it!
