@@ -153,9 +153,9 @@ def set_gpio_2(req):
     except:
         return json.dumps({"Error": "Invalid JSON"}), 400
     else:
-        if (body == 1 or body == 'on'):
+        if (body == '1' or body == 'on'):
             gpio_2.on()
-        elif (body == 0 or body == 'off'):
+        elif (body == '0' or body == 'off'):
             gpio_2.off()
 
     return json.dumps({ "value": gpio_2.value()})
