@@ -43,7 +43,7 @@ The code in main.py becomes this:
 ```
 from thimble import Thimble
 
-app = Thimble(default_content_type='application/json')
+app = Thimble()
 
 @app.route('/')
 def say_hello(req):
