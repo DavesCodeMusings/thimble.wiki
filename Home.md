@@ -256,7 +256,7 @@ async def set_gpio_2(req):
     return gpio_2.value()
 
 ```
-> The examples above are rather trivial. Normally, it's not necessary to use async for route functions, unless they take more than a second or so to return a value, and GPIO read/write operations are quick to execute.
+> The examples above are rather trivial. Normally, it shouldn't be necessary to use async for route functions, unless they take more than a second or so to return a value, and GPIO read/write operations are quick to execute.
 
 # Next Steps
 If you made it this far, you should have enough familiarity with the Thimble web framework to add a REST API to just about any project you can dream up. Grab a microcontroller and a few sensors and see what you can make.
