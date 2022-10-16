@@ -204,8 +204,10 @@ Function call failed.
 
 Notice how the route and the function name are shown.
 
-# Using `run_async()`
-Thimble can also run using a uasyncio server. Here's the Hello World example configured that way:
+# Running in an Asynchronous Loop
+By replacing `app.run()` with `app.run_async()` Thimble can also run using a uasyncio server. In reality, there's a couple more lines of code to add, but it's not too bad.
+
+Here's the Hello World example configured to run asynchronously:
 
 ```
 from thimble import Thimble
@@ -226,15 +228,36 @@ app.run_async(loop=loop)
 loop.run_forever()
 ```
 
-The only changes are the uasyncio import statement at the top and three lines of code at the bottom that change the way the app is run. Let's look at those three lines in detail.
+Notice the uasyncio import statement at the top and four lines of code at the bottom. Let's look at those lines in detail.
 
-* First, is the `loop = get_event_loop()`. This creates a variable that lets you access the event loop object.
-* Next is the call to Thimble's `app.run_async(loop=loop)` instead of `app.run()`. It takes the same parameters as `app.run`, but you need to pass it the loop variable as well.
+* First, is the `loop = get_event_loop()`. This lets you access the event loop using the `loop` variable.
+* Next is the call to Thimble's `app.run_async(loop=loop)`. It takes the same parameters as `app.run`, but you need to pass it the loop variable as well.
 * Finally, there's `loop.run_forever()`. This takes the place of the `while (True)` loop inside the non-async `app.run()` that keeps the program from exiting.
 
-The nice thing about the asynchronous way of running with `loop.run_forever()` is that you can add your own functions to the loop as well. Just use `loop.create_task(func_name)`. This lets your program do other things besides just waiting for network connections. For example, you could add a function to read a temperature sensor and updating a display. The loop will execute your function and also check for incoming network connections, so you can provide a temperature reading on the display and by way of an API call.
+When starting Thimble with `app.run_async()`, you now have the option of using async functions in your routes. Like this:
 
->It's important to note the functions in routes are still called synchronously. No new connections can be serviced while they're being run. So if you have a function reading a sensor that's slow in returning data, be aware that network connections to the server will appear to hang during that time.
+```
+@app.route('/gpio/2', methods=['POST'])
+async def set_gpio_2(req):
+    gpio_2.value(1)
+    return gpio_2.value()
+```
+
+You can also use plain old non-async routes, like in the Hello World example. Or you can mix and match the two. Like this:
+
+```
+@app.route('/gpio/2', methods=['GET'])
+def set_gpio_2(req):
+    gpio_2.value(1)
+    return gpio_2.value()
+
+@app.route('/gpio/2', methods=['POST'])
+async def set_gpio_2(req):
+    gpio_2.value(1)
+    return gpio_2.value()
+
+```
+> The examples above are rather trivial. Normally, it's not necessary to use async for route functions, unless they take more than a second or so to return a value, and GPIO read/write operations are quick to execute.
 
 # Next Steps
 If you made it this far, you should have enough familiarity with the Thimble web framework to add a REST API to just about any project you can dream up. Grab a microcontroller and a few sensors and see what you can make.
