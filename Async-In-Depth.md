@@ -1,4 +1,4 @@
-# Learning Async by Example
+# Thimble Async by Example
 Let's start with an example of using Thimble to put an API interface on the popular DHT22 temperature and humidity sensor. The code is shown below.
 
 ```
