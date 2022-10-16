@@ -239,7 +239,7 @@ When starting Thimble with `app.run_async()`, you now have the option of using a
 ```
 @app.route('/gpio/2', methods=['POST'])
 async def set_gpio_2(req):
-    gpio_2.value(1)
+    gpio_2.on()
     return gpio_2.value()
 ```
 
