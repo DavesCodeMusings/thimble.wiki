@@ -63,7 +63,7 @@ So why aren't the routes defined with the async keyword? It's because they don't
 
 By constructing the program this way, with the longer running tasks like reading sensor values and responding to HTTP requests running asynchronously, there's a better chance that no one making a call to the API will have to wait very long to get the data they want. Imagine if the `read_values()` function used a standard sleep. There could be up to a five second delay before an API request could be serviced.
 
-# Using `async` for Route Definitions
+# Using `async` for Route Definitions?
 You can define some or all of the routes with the `async` keyword and Thimble will handle them asynchronously. So you could move the code from `read_values()` directly into the temperature and humidity routes. You won't tie up the loop, but you will make the client wait.
 
 Take a look at the example code again. By making the routes do nothing more than grab a value, round it to the nearest whole number before passing it to the client, we're ensuring a fast delivery. Temperature and humidity readings are still taken every five seconds, but nobody has to wait for the data.
