@@ -12,7 +12,7 @@ temp_c = 0
 temp_f = 32
 humidity = 0
 
-async def read_values():
+async def read_dht():
     global temp_c
     global temp_f
     global humidity
@@ -41,7 +41,7 @@ def get_humidity(req):
 
 loop = uasyncio.get_event_loop()
 api.run_async(loop=loop)
-uasyncio.create_task(read_values())
+uasyncio.create_task(read_dht())
 loop.run_forever()
 ```
 
@@ -55,15 +55,15 @@ When your number is called, you get the full attention of the employee. Maybe yo
 Asynchronous functions work the same way. They all compete for the system's attention, but if everyone cooperates, all the functions get their driver's licenses.
 
 # Async Functions and Non-Async Functions
-If you look at the example code, you'll see four functions defined. Three of them are for routes and they are regular old functions. One of them, `read_values()` is defined as asynchronous using the `async` keyword. But it's not the only asynchronous function. There's also `api.run_async(loop=loop)` and if the name doesn't tip you off, the fact that the `loop` variable is passed should be a strong hint that it's also asynchronous.
+If you look at the example code, you'll see four functions defined. Three of them are for routes and they are regular old functions. One of them, `read_dht()` is defined as asynchronous using the `async` keyword. But it's not the only asynchronous function. There's also `api.run_async(loop=loop)` and if the name doesn't tip you off, the fact that the `loop` variable is passed should be a strong hint that it's also asynchronous.
 
-With this setup, the Thimble functions that run the api are in the loop along with `read_values`. This let's them appear to run at the same time. This is important, because the `read_values()` function waits five seconds between each update of temperature and humidity readings. But, because of the line `await uasyncio.sleep(5)` it lets other functions in the loop run while it waits.
+With this setup, the Thimble functions that run the api are in the loop along with `read_dht`. This let's them appear to run at the same time. This is important, because the `read_dht()` function waits five seconds between each update of temperature and humidity readings. But, because of the line `await uasyncio.sleep(5)` it lets other functions in the loop run while it waits.
 
 So why aren't the routes defined with the async keyword? It's because they don't do much and therefore they run very quickly.
 
-By constructing the program this way, with the longer running tasks like reading sensor values and responding to HTTP requests running asynchronously, there's a better chance that no one making a call to the API will have to wait very long to get the data they want. Imagine if the `read_values()` function used a standard sleep. There could be up to a five second delay before an API request could be serviced.
+By constructing the program this way, with the longer running tasks like reading sensor values and responding to HTTP requests running asynchronously, there's a better chance that no one making a call to the API will have to wait very long to get the data they want. Imagine if the `read_dht()` function used a standard sleep. There could be up to a five second delay before an API request could be serviced.
 
 # Using `async` for Route Definitions?
-You can define some or all of the routes with the `async` keyword and Thimble will handle them asynchronously. So you could move the code from `read_values()` directly into the temperature and humidity routes. You won't tie up the loop, but you will make the client wait.
+You can define some or all of the routes with the `async` keyword and Thimble will handle them asynchronously. So you could move the code from `read_dht()` directly into the temperature and humidity routes. You won't tie up the loop, but you will make the client wait.
 
 Take a look at the example code again. By making the routes do nothing more than grab a value, round it to the nearest whole number before passing it to the client, we're ensuring a fast delivery. Temperature and humidity readings are still taken every five seconds, but nobody has to wait for the data.
