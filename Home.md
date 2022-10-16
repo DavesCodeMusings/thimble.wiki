@@ -248,12 +248,11 @@ You can also use plain old non-async routes, like in the Hello World example. Or
 ```
 @app.route('/gpio/2', methods=['GET'])
 def set_gpio_2(req):
-    gpio_2.value(1)
     return gpio_2.value()
 
 @app.route('/gpio/2', methods=['POST'])
 async def set_gpio_2(req):
-    gpio_2.value(1)
+    gpio_2.on()
     return gpio_2.value()
 
 ```
