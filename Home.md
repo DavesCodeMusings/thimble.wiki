@@ -124,16 +124,12 @@ Take a look at the route definition below.
 ```
 @app.route('/adc/0')
 def get_adc_0(req):
-    return json.dumps({ "value": int(adc_0.read_uv() / 1000), "units": "millivolts" })
+    return json.dumps({ "value": int(adc_0.read_uv() / 1000), "units": "millivolts" }), 200, 'application/json'
 ```
 
-The function here returns two things: a voltage reading as "value", and the units of measure as "units".
+The function now returns three things: the JSON output from `json.dumps()`, `200` which is the HTTP return code, and `'application/json'` which is the media type. If you're familiar with Flask, this is similar to the way you can return these values from your Flask @app.route functions.
 
->Units are extremely important when reporting measurements. Think of a barometric pressure sensor. Depending on where you are in the world, you might expect Pascals, millibars, PSI, or millimeters of mercury.
-
-It's easy to reply with a value and units, or even multiple values when you use [JSON](https://en.wikipedia.org/wiki/JSON). It's also widely used in APIs.
-
-Thimble does not handle the JSON output, but you can see from the example above that it's easily added to your route functions. Just remember to include the import line, like this:
+Unlike Flask, Thimble does not handle the JSON output for you, but you can see from the example above that it's easy to do with json/dumps. Just remember to include the import line, like this:
 
 ```
 import json
@@ -158,10 +154,8 @@ def set_gpio_2(req):
         elif (body == '0' or body == 'off'):
             gpio_2.off()
 
-    return json.dumps({ "value": gpio_2.value()})
+    return json.dumps({ "value": gpio_2.value()}), 200, 'application/json'
 ```
-
->You'll also need to change the default content type during instantiation, like this: `app = Thimble(default_content_type='application/json')`
 
 Notice the try / except / else code that was added to the function. This is needed because `json.loads` will throw an exception if the input is not formatted properly.
 
@@ -192,22 +186,12 @@ def simulate_error_3():  # Explicitly returning an error
     return 'Error', 500
 ```
 
->Make sure to use `app.run(debug=True)` to get the error messages on the serial console as well.
-
-Point your web browser (or even better, a REST API client) to any of the URLs defined in these new routes and see what happens. You should see a "500 Internal Server Error" in each case. You'll also see debug information on the console output that will help you track down the source.
-
-```
-Looking up route by key: GET/error/3
-Executing: <function simulate_error_3 at 0x3ffe82b0>
-Function call failed.
-```
-
-Notice how the route and the function name are shown.
+Point your web browser (or even better, a REST API client) to any of the URLs defined in these new routes and see what happens. You should see a "500 Internal Server Error" in each case.
 
 # Running in an Asynchronous Loop
-By replacing `app.run()` with `app.run_async()` Thimble can also run using a uasyncio server. In reality, there's a couple more lines of code to add, but it's not too bad.
+Thimble always runs asynchronously, creating it's own loop object. The `app.run()` can take a parameter named loop that allows you to pass in a loop that you create with your own code.
 
-Here's the Hello World example configured to run asynchronously:
+Here's the Hello World example configured that way:
 
 ```
 from thimble import Thimble
@@ -224,15 +208,15 @@ def say_hello_cleveland(req):
     return 'Hello Cleveland!'
 
 loop = get_event_loop()
-app.run_async(loop=loop)
+app.run(loop=loop)
 loop.run_forever()
 ```
 
-Notice the uasyncio import statement at the top and four lines of code at the bottom. Let's look at those lines in detail.
+Notice the uasyncio import statement at the top and three lines of code at the bottom. Let's look at those lines in detail.
 
-* First, is the `loop = get_event_loop()`. This lets you access the event loop using the `loop` variable.
-* Next is the call to Thimble's `app.run_async(loop=loop)`. It takes the same parameters as `app.run`, but you need to pass it the loop variable as well.
-* Finally, there's `loop.run_forever()`. This takes the place of the `while (True)` loop inside the non-async `app.run()` that keeps the program from exiting.
+* First, is the `loop = get_event_loop()`. This lets you access the event loop using a `loop` variable that you create.
+* Next is the call to Thimble's `app.run(loop=loop)`. Thimble will insert itself into the loop object you passed rather than creating its own.
+* Finally, there's `loop.run_forever()` that keeps the program from exiting.
 
 When starting Thimble with `app.run_async()`, you now have the option of using async functions in your routes. Like this:
 
