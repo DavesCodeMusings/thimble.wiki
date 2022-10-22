@@ -218,7 +218,7 @@ Notice the uasyncio import statement at the top and three lines of code at the b
 * Next is the call to Thimble's `app.run(loop=loop)`. Thimble will insert itself into the loop object you passed rather than creating its own.
 * Finally, there's `loop.run_forever()` that keeps the program from exiting.
 
-When starting Thimble with `app.run_async()`, you now have the option of using async functions in your routes. Like this:
+You also have the option of using async functions in your routes. Like this:
 
 ```
 @app.route('/gpio/2', methods=['POST'])
@@ -252,4 +252,6 @@ Here's a few ideas:
 
 Once you've added a REST API to your project, you can integrate it with a home automation system like [Home Assistant](https://www.home-assistant.io/integrations/rest/). Or if you're good with HTML and JavaScript, you can create a custom web interface.
 
-It's up to you. Have fun with it!
+There are more [examples in the repository](https://github.com/DavesCodeMusings/thimble/tree/main/examples)
+
+Whatever you do, have fun with it!
