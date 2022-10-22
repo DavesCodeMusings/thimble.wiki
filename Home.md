@@ -16,7 +16,7 @@ from thimble import Thimble
 
 app = Thimble()
 
-@app.route('/')
+@app.route('/world')
 def say_hello(req):
     return 'Hello World!'
 
@@ -36,7 +36,7 @@ All you have to do is point your web browser to the IP address of your microcont
 # Creating Additional Routes
 Thimble works on the concept of linking functions to routes. If you've ever written an app with Python Flask or NodeJS Express, you should be familiar with the concept. If not, don't worry, it's not hard.
 
-You can think of a route as a url. In the Hello World example, there's only one route for / (or the root). Let's add a route to say "Hello Cleveland" in addition to "Hello World".
+You can think of a route as a url. In the Hello World example, there's only one route for /world. Let's add a route to say "Hello Cleveland" in addition to "Hello World".
 
 The code in main.py becomes this:
 
@@ -45,7 +45,7 @@ from thimble import Thimble
 
 app = Thimble()
 
-@app.route('/')
+@app.route('/world')
 def say_hello(req):
     return 'Hello World!'
 
