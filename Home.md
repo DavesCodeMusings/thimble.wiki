@@ -194,7 +194,7 @@ def simulate_error_3():  # Explicitly returning an error
 Point your web browser (or even better, a REST API client) to any of the URLs defined in these new routes and see what happens. You should see a "500 Internal Server Error" in each case.
 
 # Running in an Asynchronous Loop
-Thimble always runs asynchronously, creating it's own loop object. The `app.run()` can take a parameter named loop that allows you to pass in a loop that you create with your own code.
+Thimble always runs asynchronously, creating it's own loop object. The `app.run()` can take a parameter named _loop_ that allows you to pass in a loop that you create with your own code.
 
 Here's the Hello World example configured that way:
 
