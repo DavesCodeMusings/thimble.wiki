@@ -31,7 +31,12 @@ Listening on 0.0.0.0:80
 
 0.0.0.0 represents the default interface and :80 indicates the port.
 
-All you have to do is point your web browser to the IP address of your microcontroller. In your browser, you should see Hello World! displayed.
+All you have to do is point your web browser to the IP address of your microcontroller /world. In your browser, you should see Hello World! displayed. Or if `curl` is your thing, you can do this:
+
+```
+curl http://IP.AD.DR.ESS/world
+Hello World!
+```
 
 # Creating Additional Routes
 Thimble works on the concept of linking functions to routes. If you've ever written an app with Python Flask or NodeJS Express, you should be familiar with the concept. If not, don't worry, it's not hard.
